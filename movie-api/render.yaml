@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: movie-api
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start.sh
+    envVars:
+      - key: SUPABASE_URL
+        fromSecret: supabase_url
+      - key: SUPABASE_KEY
+        fromSecret: supabase_key
+      - key: PORT
+        value: 10000
